@@ -14,5 +14,9 @@ export const routes: Routes = [
     path: 'contact',
     loadComponent: () => import('./features/contact/contact-form.component').then(m => m.ContactFormComponent)
   },
+  {
+    path: 'signals-demo',
+    loadComponent: () => import('./features/signals-demo/signals-demo.component').then(m => m.SignalsDemoComponent)
+  },
   { path: '**', redirectTo: 'home' } // Fallback generic route
 ];
