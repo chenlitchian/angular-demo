@@ -91,14 +91,17 @@ import { FormsModule } from '@angular/forms';
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div *ngFor="let item of filteredItems()" 
-               class="p-4 rounded-2xl border border-slate-100 bg-slate-50 text-center font-bold text-slate-700 animate-in fade-in zoom-in duration-300">
-            {{ item }}
-          </div>
-          <div *ngIf="filteredItems().length === 0" class="col-span-full py-12 text-center space-y-2">
-            <div class="text-4xl">🔍</div>
-            <p class="text-slate-500 font-medium">No results found for "{{ searchValue() }}"</p>
-          </div>
+          @for (item of filteredItems(); track item) {
+            <div class="p-4 rounded-2xl border border-slate-100 bg-slate-50 text-center font-bold text-slate-700 animate-in fade-in zoom-in duration-300">
+              {{ item }}
+            </div>
+          }
+          @if (filteredItems().length === 0) {
+            <div class="col-span-full py-12 text-center space-y-2">
+              <div class="text-4xl">🔍</div>
+              <p class="text-slate-500 font-medium">No results found for "{{ searchValue() }}"</p>
+            </div>
+          }
         </div>
       </section>
 
