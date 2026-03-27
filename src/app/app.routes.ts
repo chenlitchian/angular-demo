@@ -42,5 +42,9 @@ export const routes: Routes = [
     path: 'sse-demo',
     loadComponent: () => import('./features/sse-demo/sse-demo.component').then(c => c.SseDemoComponent)
   },
+  {
+    path: 'apex-demo',
+    loadComponent: () => import('./features/apex-demo/apex-demo.component').then(m => m.ApexDemoComponent)
+  },
   { path: '**', redirectTo: 'home' } // Fallback generic route
 ];
