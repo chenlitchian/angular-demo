@@ -90,6 +90,15 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
               Alert
             </a>
           </li>
+          <li>
+            <a
+              routerLink="/map-demo"
+              routerLinkActive="bg-blue-50 text-blue-700"
+              class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition-all flex items-center"
+            >
+              Map
+            </a>
+          </li>
         </ul>
       </div>
     </nav>

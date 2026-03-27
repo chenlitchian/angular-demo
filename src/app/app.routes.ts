@@ -30,5 +30,9 @@ export const routes: Routes = [
     path: 'alert-demo',
     loadComponent: () => import('./features/alert-demo/alert-demo.component').then(m => m.AlertDemoComponent)
   },
+  {
+    path: 'map-demo',
+    loadComponent: () => import('./features/map-demo/map-demo.component').then(m => m.MapDemoComponent)
+  },
   { path: '**', redirectTo: 'home' } // Fallback generic route
 ];
