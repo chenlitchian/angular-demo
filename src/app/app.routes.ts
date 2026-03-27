@@ -38,5 +38,9 @@ export const routes: Routes = [
     path: 'storage-demo',
     loadComponent: () => import('./features/storage-demo/storage-demo.component').then(c => c.StorageDemoComponent)
   },
+  {
+    path: 'sse-demo',
+    loadComponent: () => import('./features/sse-demo/sse-demo.component').then(c => c.SseDemoComponent)
+  },
   { path: '**', redirectTo: 'home' } // Fallback generic route
 ];
