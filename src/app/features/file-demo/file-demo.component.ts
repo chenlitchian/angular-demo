@@ -9,13 +9,11 @@ import { CommonModule } from '@angular/common';
     <div class="space-y-6">
       <div class="flex items-center justify-between">
         <div>
-          <h2
-            class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300"
-          >
-            Frontend File Processing
+          <h2 class="text-3xl md:text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-400 tracking-tight">
+            Local File Processing & Export
           </h2>
-          <p class="text-slate-400 mt-2">
-            Process Images, JSON, and CSV directly in the browser with zero backend uploads.
+          <p class="text-slate-400 mt-3 max-w-2xl text-lg">
+            Instantly parse Images, JSON, and CSV data natively in the browser without any backend servers. Once processed locally, securely export payloads via Filebin's REST API.
           </p>
         </div>
       </div>
@@ -64,21 +62,21 @@ import { CommonModule } from '@angular/common';
             />
           </svg>
         </div>
-        <p class="text-xl font-semibold text-white mb-2">Drop your file here</p>
-        <p class="text-sm text-slate-400">or click to browse local files</p>
-        <div class="flex gap-4 mt-6">
-          <span
-            class="px-3 py-1 text-xs font-medium rounded-full bg-slate-700/50 text-slate-300 border border-slate-600"
-            >Images</span
-          >
-          <span
-            class="px-3 py-1 text-xs font-medium rounded-full bg-slate-700/50 text-slate-300 border border-slate-600"
-            >JSON</span
-          >
-          <span
-            class="px-3 py-1 text-xs font-medium rounded-full bg-slate-700/50 text-slate-300 border border-slate-600"
-            >CSV</span
-          >
+        <p class="text-xl font-bold text-white mb-2">Drag & Drop your file here</p>
+        <p class="text-sm text-slate-400 font-medium">or click anywhere to browse your local machine</p>
+        <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+          <span class="px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+            Image Maps
+          </span>
+          <span class="px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+            JSON Objects
+          </span>
+          <span class="px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20">
+            CSV Tables
+          </span>
+          <span class="px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg bg-slate-700/50 text-slate-300 border border-slate-600">
+            Plain Text
+          </span>
         </div>
       </div>
 
