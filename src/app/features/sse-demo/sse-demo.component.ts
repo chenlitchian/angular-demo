@@ -72,36 +72,40 @@ interface WikipediaEdit {
 
       <!-- Event Feed -->
       <div class="grid grid-cols-1 gap-4 h-[600px] overflow-y-auto pr-2 custom-scrollbar" id="feed-container">
-        <div *ngFor="let edit of edits().slice().reverse()" 
-          class="group bg-white p-5 rounded-3xl border border-slate-100 shadow-sm hover:border-indigo-200 hover:shadow-md transition-all duration-300 animate-in slide-in-from-right-4">
-          <div class="flex items-start gap-4">
-            <div class="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors">
-              <span class="text-xs font-black">{{ edit.type.charAt(0).toUpperCase() }}</span>
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between mb-1">
-                <h3 class="font-bold text-slate-900 truncate">{{ edit.title }}</h3>
-                <span class="text-[10px] font-black p-1 bg-slate-50 text-slate-500 rounded-md uppercase">{{ edit.server_name }}</span>
+        @for (edit of edits().slice().reverse(); track edit.id) {
+          <div 
+            class="group bg-white p-5 rounded-3xl border border-slate-100 shadow-sm hover:border-indigo-200 hover:shadow-md transition-all duration-300 animate-in slide-in-from-right-4">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors">
+                <span class="text-xs font-black">{{ edit.type.charAt(0).toUpperCase() }}</span>
               </div>
-              <p class="text-sm text-slate-500 font-medium truncate mb-2">{{ edit.comment || 'No comment' }}</p>
-              <div class="flex items-center gap-3">
-                <span class="flex items-center gap-1 text-[11px] font-bold text-slate-400">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                  {{ edit.user }}
-                </span>
-                <span class="text-slate-200">•</span>
-                <span class="text-[11px] font-bold text-slate-400">{{ formatTimestamp(edit.timestamp) }}</span>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1">
+                  <h3 class="font-bold text-slate-900 truncate">{{ edit.title }}</h3>
+                  <span class="text-[10px] font-black p-1 bg-slate-50 text-slate-500 rounded-md uppercase">{{ edit.server_name }}</span>
+                </div>
+                <p class="text-sm text-slate-500 font-medium truncate mb-2">{{ edit.comment || 'No comment' }}</p>
+                <div class="flex items-center gap-3">
+                  <span class="flex items-center gap-1 text-[11px] font-bold text-slate-400">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    {{ edit.user }}
+                  </span>
+                  <span class="text-slate-200">•</span>
+                  <span class="text-[11px] font-bold text-slate-400">{{ formatTimestamp(edit.timestamp) }}</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        }
 
-        <div *ngIf="edits().length === 0" class="h-full flex flex-col items-center justify-center text-slate-400 space-y-4">
-          <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center animate-pulse">
-            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+        @if (edits().length === 0) {
+          <div class="h-full flex flex-col items-center justify-center text-slate-400 space-y-4">
+            <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center animate-pulse">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+            </div>
+            <p class="font-black text-sm uppercase tracking-widest">{{ connected() ? 'Listening for events...' : 'Stream inactive' }}</p>
           </div>
-          <p class="font-black text-sm uppercase tracking-widest">{{ connected() ? 'Listening for events...' : 'Stream inactive' }}</p>
-        </div>
+        }
       </div>
     </div>
   `,
