@@ -47,6 +47,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/apex-demo/apex-demo.component').then(m => m.ApexDemoComponent)
   },
   {
+    path: 'file-demo',
+    loadComponent: () => import('./features/file-demo/file-demo.component').then(m => m.FileDemoComponent),
+    title: 'Frontend File Upload Demo'
+  },
+  {
     path: 'payment-demo',
     loadComponent: () => import('./features/payment-demo/payment-demo.component').then(m => m.PaymentDemoComponent)
   },
