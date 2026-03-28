@@ -59,5 +59,10 @@ export const routes: Routes = [
     path: 'auth-demo',
     loadComponent: () => import('./features/auth-demo/auth-demo.component').then(m => m.AuthDemoComponent)
   },
+  {
+    path: 'i18n-demo',
+    loadComponent: () => import('./features/i18n-demo/i18n-demo.component').then(m => m.I18nDemoComponent),
+    title: 'i18n Demo — @angular/localize'
+  },
   { path: '**', redirectTo: 'home' } // Fallback generic route
 ];

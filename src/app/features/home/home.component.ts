@@ -91,6 +91,15 @@ import { RouterLink } from '@angular/router';
           <p class="text-slate-500 leading-relaxed text-sm">Experience the raw power of Angular's new reactive primitive. Features complex computed chains and a zoneless-compatible counter.</p>
         </a>
 
+        <!-- Integration Card: i18n -->
+        <a routerLink="/i18n-demo" class="group block p-8 rounded-[2rem] bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="w-14 h-14 bg-violet-100 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-violet-600 group-hover:text-white text-violet-600 transition-colors">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-violet-600 transition-colors">i18n / Localization</h3>
+          <p class="text-slate-500 leading-relaxed text-sm">Live language switching with @angular/localize. Demos locale-aware date, number, currency, and percent pipes alongside runtime translation maps for EN / 中文 / FR.</p>
+        </a>
+
       </div>
     </div>
   `,

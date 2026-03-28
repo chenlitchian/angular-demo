@@ -72,6 +72,9 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
                 <a routerLink="/sse-demo" routerLinkActive="bg-blue-50 text-blue-700 text-blue-600" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all block flex items-center gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> SSE Real-time
                 </a>
+                <a routerLink="/i18n-demo" routerLinkActive="bg-blue-50 text-blue-700 text-blue-600" class="px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 hover:text-blue-600 transition-all block flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span> i18n / Localize
+                </a>
               </div>
             </div>
           </li>

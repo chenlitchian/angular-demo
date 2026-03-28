@@ -37,6 +37,7 @@
     "@angular/build": "^21.2.3",
     "@angular/cli": "^21.2.3",
     "@angular/compiler-cli": "^21.2.0",
+    "@angular/localize": "^21.2.6",
     "@types/express": "^5.0.1",
     "@types/keycloak-js": "^2.5.4",
     "@types/node": "^20.17.19",
